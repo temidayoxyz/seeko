@@ -1,50 +1,65 @@
 # Seeko v0.1.0-alpha.1
 
-Seeko is a local-first AI coding workspace for ordinary project folders. This alpha establishes the native desktop shell, persistent project threads, inspectable tool activity, and a runtime-neutral architecture.
+The first public engineering preview of Seeko: a fast, lightweight, local-first AI coding workspace for ordinary project folders.
 
-## No-Account Promise
+Seeko requires no Seeko account, hosted workspace, subscription, or licence server. Projects remain on disk, conversation metadata stays in local SQLite, and provider secrets use the operating-system credential store.
 
-Seeko requires no Seeko account, login, subscription, licence server, or hosted Seeko backend. Local project metadata and conversation records stay in a local SQLite database. Provider keys use native credential storage.
+## Downloads
 
-## Included
+### Windows x64
 
-- Project and thread navigation with local persistence.
-- Streaming conversation UI, structured tool activity, approvals, and interruption.
-- File tree, bounded preview, text search, sensitive-file policy, and path containment.
-- Git status, diff, staging, restore, commit, recent history, and explicit push confirmation.
-- Multiple PTY terminal sessions with bounded output.
-- Ollama and LM Studio loopback detection.
-- Runtime MCP health entry point.
-- Light/dark themes and responsive desktop layouts.
+- **`Seeko_0.1.0-alpha.1_x64-setup.exe`** — recommended interactive installer.
+- **`Seeko_0.1.0-alpha.1_x64_en-US.msi`** — MSI package for managed installation.
+- **`SHA256SUMS`** — SHA-256 checksums for published binary assets.
 
-## Model Paths
+Alpha packages may be unsigned and can trigger Windows SmartScreen. Verify the checksum, inspect the public source, and continue only if you trust the build.
 
-The verified runtime path is the pinned `seeko-agent` component derived from OpenAI Codex app-server `0.146.0`. Ollama and LM Studio discovery is available, but individual local/cloud model compatibility is not yet certified by Seeko. Custom provider records are experimental.
+Native macOS and Linux packages are release-workflow targets and appear when their platform builds complete successfully.
 
-## Planned Artifacts
+## Highlights
 
-The release workflow targets Windows x64 MSI and NSIS installers, macOS Apple Silicon and Intel application/DMG bundles, and Linux x86_64 AppImage and DEB packages. An artifact is supported only after the workflow publishes it successfully.
+- Persistent local projects, threads, messages, and runtime events.
+- Streaming agent conversation with structured tool activity and interruption.
+- Explicit approval modes backed by current Codex app-server policy values.
+- Project file tree, bounded preview, gitignore-aware search, and path-containment checks.
+- Sensitive-file protection and binary-file safeguards.
+- Git status, diffs, staging, restore, commits, recent history, and confirmed push.
+- Multiple PTY-backed terminal sessions with bounded output.
+- Native credential storage and provider-profile metadata.
+- Ollama and LM Studio loopback discovery.
+- Responsive desktop layout with polished light and dark themes.
 
-## Privacy
+## Agent Runtime
 
-Seeko transmits data only when a selected provider, explicitly invoked MCP service, explicit Git remote operation, or enabled update check requires it. Offline mode communicates the intended hard network boundary; complete runtime-wide enforcement remains under continued audit.
+This release packages a verified `seeko-agent` sidecar derived from OpenAI Codex app-server `0.146.0`. The runtime:
+
+- communicates through the app-server v2 JSONL protocol;
+- receives Seeko-owned identity instructions;
+- supports thread creation, resume, fork, approvals, interruption, and normalized events;
+- passes automated initialize, thread-start, and turn-schema smoke tests;
+- is downloaded from the pinned upstream release and verified against its published SHA-256 digest.
+
+## Privacy and Safety
+
+- Seeko does not upload projects or conversations to a Seeko service.
+- A selected cloud model, MCP server, Git remote, or update service can still use the network.
+- Runtime commands launch directly rather than through shell interpolation.
+- Native file operations enforce project-root containment.
+- Consequential actions remain visible and require the selected approval policy.
 
 ## Known Limitations
 
-- No built-in manual editor, LSP, tree-sitter symbol index, container sandbox, or automatic context-handoff UI.
-- Provider credentials are stored securely, but custom credential/header injection is not complete for every runtime provider.
-- MCP configuration and per-tool policy editing are incomplete.
-- Packaging, code signing, notarization, and updater publication require CI credentials and have not been completed locally.
-- This is an alpha; back up important work and review every diff.
+- This is an alpha and compatibility can change before the stable release.
+- Custom credential and header injection is not complete for every runtime provider.
+- MCP configuration and per-tool policy editing remain incomplete.
+- A full manual editor, LSP integration, tree-sitter index, container sandbox, and automatic context handoff are not included.
+- Cross-platform signing and notarization depend on release credentials.
 
-## Upgrade Notes
+Back up important work, keep projects under version control, and inspect every diff before accepting changes.
 
-This is the first Seeko schema. Future builds run ordered SQLite migrations. Back up the platform Seeko application-data directory before testing an upgrade.
+## Documentation
 
-## Verification
-
-Published releases include `SHA256SUMS` and CycloneDX SBOM artifacts. Verify the installer digest before execution.
-
-## Licences and Security
-
-See `THIRD_PARTY_NOTICES.md`, `LICENSE`, and `SECURITY.md`.
+- [README](https://github.com/temidayoxyz/seeko#readme)
+- [Security policy](https://github.com/temidayoxyz/seeko/blob/main/SECURITY.md)
+- [Architecture](https://github.com/temidayoxyz/seeko/tree/main/docs/architecture)
+- [Third-party notices](https://github.com/temidayoxyz/seeko/blob/main/THIRD_PARTY_NOTICES.md)
