@@ -1,0 +1,32 @@
+{
+  "component": "seeko-agent",
+  "upstream": "https://github.com/openai/codex",
+  "release": "0.146.0",
+  "tag": "rust-v0.146.0",
+  "commit": "e363b08c9175ac1cbe5893615dd2cb9ddf95043b",
+  "protocol": "app-server-v2",
+  "transport": "stdio-jsonl",
+  "assets": {
+    "x86_64-pc-windows-msvc": {
+      "name": "codex-x86_64-pc-windows-msvc.exe",
+      "sha256": "bc343ba420dc2e2e9f59e6fc5e5bf0aae1cd8c771fc319665241fc9c0271fddb"
+    },
+    "x86_64-apple-darwin": {
+      "name": "codex-x86_64-apple-darwin.tar.gz",
+      "sha256": "710d727b0fa2b4ab2189eb1bdc5ab40177c168296af264913eb7ab3ce848d04b"
+    },
+    "aarch64-apple-darwin": {
+      "name": "codex-aarch64-apple-darwin.tar.gz",
+      "sha256": "2750132d300e64f1dbffb95e3d913fd9c9dc7812bc8e1bce5c61357248b7929e"
+    },
+    "x86_64-unknown-linux-musl": {
+      "name": "codex-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "5ba3b9405543953081f661d0854d266f76e2abbe51d41349355a36de7673776a"
+    },
+    "aarch64-unknown-linux-musl": {
+      "name": "codex-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "975bac91562abeedeb8f79636d51a86649b31f34a9de6a3bcb059565b6cf1f87"
+    }
+  },
+  "checkedAt": "2026-08-04"
+}
