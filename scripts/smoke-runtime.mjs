@@ -50,11 +50,11 @@ const finish = (error) => {
     process.exitCode = 1;
     return;
   }
-  process.stdout.write(`Codex app-server handshake passed: ${executable}\n`);
+  process.stdout.write(`Codex app-server protocol smoke passed: ${executable}\n`);
 };
 
 const timer = setTimeout(() => {
-  finish(new Error(`Timed out waiting for initialize response. Output: ${stdout}`));
+  finish(new Error(`Timed out waiting for runtime response. Output: ${stdout}`));
 }, 30_000);
 
 child.stderr.setEncoding("utf8");
@@ -80,23 +80,93 @@ child.stdout.on("data", (chunk) => {
       continue;
     }
 
-    if (message.id !== 1) {
+    if (message.id === 1) {
+      if (message.error) {
+        finish(new Error(`Initialize failed: ${JSON.stringify(message.error)}`));
+        return;
+      }
+
+      if (!message.result) {
+        finish(new Error(`Initialize returned no result: ${line}`));
+        return;
+      }
+
+      child.stdin.write(
+        `${JSON.stringify({ method: "initialized", params: {} })}\n`,
+      );
+      child.stdin.write(
+        `${JSON.stringify({
+          id: 2,
+          method: "thread/start",
+          params: {
+            cwd: repositoryRoot,
+            model: null,
+            modelProvider: null,
+            approvalPolicy: "on-request",
+            approvalsReviewer: "user",
+            sandbox: "workspace-write",
+            serviceName: "seeko",
+            personality: "pragmatic",
+            developerInstructions:
+              "You are Seeko, a local-first AI coding workspace.",
+            sessionStartSource: "startup",
+          },
+        })}\n`,
+      );
       continue;
     }
 
-    if (message.error) {
-      finish(new Error(`Initialize failed: ${JSON.stringify(message.error)}`));
-      return;
+    if (message.id === 2) {
+      if (message.error) {
+        finish(
+          new Error(`Thread start failed: ${JSON.stringify(message.error)}`),
+        );
+        return;
+      }
+
+      if (!message.result?.thread) {
+        finish(new Error(`Thread start returned no thread: ${line}`));
+        return;
+      }
+
+      child.stdin.write(
+        `${JSON.stringify({
+          id: 3,
+          method: "turn/start",
+          params: {
+            threadId: "seeko-runtime-smoke-missing-thread",
+            input: [{ type: "text", text: "schema validation only" }],
+            cwd: repositoryRoot,
+            model: null,
+            approvalPolicy: "on-request",
+            approvalsReviewer: "user",
+            sandboxPolicy: {
+              type: "workspaceWrite",
+              writableRoots: [],
+              networkAccess: false,
+            },
+          },
+        })}\n`,
+      );
+      continue;
     }
 
-    if (!message.result) {
-      finish(new Error(`Initialize returned no result: ${line}`));
+    if (message.id === 3) {
+      if (!message.error) {
+        finish(new Error("Missing-thread turn unexpectedly started."));
+        return;
+      }
+
+      if (message.error.message?.startsWith("Invalid request:")) {
+        finish(
+          new Error(`Turn start schema failed: ${JSON.stringify(message.error)}`),
+        );
+        return;
+      }
+
+      finish();
       return;
     }
-
-    child.stdin.write(`${JSON.stringify({ method: "initialized", params: {} })}\n`);
-    finish();
-    return;
   }
 });
 

@@ -197,7 +197,7 @@ impl AgentRuntime for CodexRuntime {
                     "modelProvider": request.model_provider,
                     "approvalPolicy": request.approval_policy,
                     "approvalsReviewer": "user",
-                    "sandbox": request.sandbox,
+                    "sandbox": sandbox_mode(&request.sandbox),
                     "serviceName": "seeko",
                     "personality": "pragmatic",
                     "developerInstructions": SEEKO_IDENTITY,
@@ -313,6 +313,14 @@ fn sandbox_policy(mode: &str) -> Value {
         "readOnly" => json!({ "type": "readOnly", "networkAccess": false }),
         "dangerFullAccess" => json!({ "type": "dangerFullAccess" }),
         _ => json!({ "type": "workspaceWrite", "writableRoots": [], "networkAccess": false }),
+    }
+}
+
+fn sandbox_mode(mode: &str) -> &'static str {
+    match mode {
+        "readOnly" => "read-only",
+        "dangerFullAccess" => "danger-full-access",
+        _ => "workspace-write",
     }
 }
 
@@ -464,5 +472,12 @@ mod tests {
             redact_log_line("Authorization: Bearer secret"),
             "Authorization: Bearer [REDACTED]"
         );
+    }
+
+    #[test]
+    fn maps_thread_sandbox_modes_to_current_wire_values() {
+        assert_eq!(sandbox_mode("readOnly"), "read-only");
+        assert_eq!(sandbox_mode("workspaceWrite"), "workspace-write");
+        assert_eq!(sandbox_mode("dangerFullAccess"), "danger-full-access");
     }
 }

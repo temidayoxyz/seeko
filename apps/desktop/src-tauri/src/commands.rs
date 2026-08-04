@@ -473,7 +473,7 @@ fn permission_policy(mode: &str) -> (&'static str, &'static str) {
     match mode {
         "review" => ("untrusted", "readOnly"),
         "autonomous" => ("never", "dangerFullAccess"),
-        _ => ("unlessTrusted", "workspaceWrite"),
+        _ => ("on-request", "workspaceWrite"),
     }
 }
 
@@ -500,5 +500,23 @@ fn event_parts(event: &AgentEvent) -> (&'static str, &Value) {
         AgentEvent::Failed(value) => ("failed", value),
         AgentEvent::RuntimeStatus(value) => ("runtimeStatus", value),
         AgentEvent::Raw(value) => ("raw", value),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::permission_policy;
+
+    #[test]
+    fn maps_permission_modes_to_supported_codex_policies() {
+        assert_eq!(permission_policy("review"), ("untrusted", "readOnly"));
+        assert_eq!(
+            permission_policy("balanced"),
+            ("on-request", "workspaceWrite")
+        );
+        assert_eq!(
+            permission_policy("autonomous"),
+            ("never", "dangerFullAccess")
+        );
     }
 }
