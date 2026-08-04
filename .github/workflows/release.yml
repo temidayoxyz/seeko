@@ -104,7 +104,7 @@ jobs:
         run: node scripts/smoke-runtime.mjs
       - run: npm run tauri build -- --target ${{ matrix.target }}
         working-directory: apps/desktop
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
           path: ${{ matrix.paths }}
